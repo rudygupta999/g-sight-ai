@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnomaliesRouteImport } from './routes/anomalies'
+import { Route as ChatRouteImport } from './routes/chat'
+import { Route as MapRouteImport } from './routes/map'
+import { Route as CellsIndexRouteImport } from './routes/cells.index'
+import { Route as CellsCellIdRouteImport } from './routes/cells.$cellId'
+import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnomaliesRoute = AnomaliesRouteImport.update({
+  id: '/anomalies',
+  path: '/anomalies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CellsIndexRoute = CellsIndexRouteImport.update({
+  id: '/cells/',
+  path: '/cells/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CellsCellIdRoute = CellsCellIdRouteImport.update({
+  id: '/cells/$cellId',
+  path: '/cells/$cellId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
+  id: '/api/public/health',
+  path: '/api/public/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/anomalies': typeof AnomaliesRoute
+  '/chat': typeof ChatRoute
+  '/map': typeof MapRoute
+  '/cells/$cellId': typeof CellsCellIdRoute
+  '/cells/': typeof CellsIndexRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/anomalies': typeof AnomaliesRoute
+  '/chat': typeof ChatRoute
+  '/map': typeof MapRoute
+  '/cells/$cellId': typeof CellsCellIdRoute
+  '/cells': typeof CellsIndexRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/anomalies': typeof AnomaliesRoute
+  '/chat': typeof ChatRoute
+  '/map': typeof MapRoute
+  '/cells/$cellId': typeof CellsCellIdRoute
+  '/cells/': typeof CellsIndexRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/anomalies'
+    | '/chat'
+    | '/map'
+    | '/cells/$cellId'
+    | '/cells/'
+    | '/api/public/health'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/anomalies'
+    | '/chat'
+    | '/map'
+    | '/cells/$cellId'
+    | '/cells'
+    | '/api/public/health'
+  id:
+    | '__root__'
+    | '/'
+    | '/anomalies'
+    | '/chat'
+    | '/map'
+    | '/cells/$cellId'
+    | '/cells/'
+    | '/api/public/health'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnomaliesRoute: typeof AnomaliesRoute
+  ChatRoute: typeof ChatRoute
+  MapRoute: typeof MapRoute
+  CellsCellIdRoute: typeof CellsCellIdRoute
+  CellsIndexRoute: typeof CellsIndexRoute
+  ApiPublicHealthRoute: typeof ApiPublicHealthRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/anomalies': {
+      id: '/anomalies'
+      path: '/anomalies'
+      fullPath: '/anomalies'
+      preLoaderRoute: typeof AnomaliesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cells/': {
+      id: '/cells/'
+      path: '/cells'
+      fullPath: '/cells/'
+      preLoaderRoute: typeof CellsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cells/$cellId': {
+      id: '/cells/$cellId'
+      path: '/cells/$cellId'
+      fullPath: '/cells/$cellId'
+      preLoaderRoute: typeof CellsCellIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/health': {
+      id: '/api/public/health'
+      path: '/api/public/health'
+      fullPath: '/api/public/health'
+      preLoaderRoute: typeof ApiPublicHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnomaliesRoute: AnomaliesRoute,
+  ChatRoute: ChatRoute,
+  MapRoute: MapRoute,
+  CellsCellIdRoute: CellsCellIdRoute,
+  CellsIndexRoute: CellsIndexRoute,
+  ApiPublicHealthRoute: ApiPublicHealthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
